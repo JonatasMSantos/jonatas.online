@@ -150,6 +150,7 @@ export const DICT = {
     },
     projects: {
       visit: 'visitar',
+      next: 'próximo',
       hint: 'Arraste o cartão da frente ou clique nos de trás.',
       reporte: {
         role: 'SaaS próprio · da concepção ao deploy',
@@ -320,6 +321,7 @@ export const DICT = {
     },
     projects: {
       visit: 'visit',
+      next: 'next',
       hint: 'Drag the front card or click the ones behind.',
       reporte: {
         role: 'Own SaaS · from concept to deploy',

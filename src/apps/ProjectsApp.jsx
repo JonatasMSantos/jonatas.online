@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
+import { ArrowRight01Icon, ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
 import CardSwap, { Card } from '@/components/CardSwap';
 import { PROJECTS } from '@/data/content';
 import { useLang } from '@/lib/i18n';
 
 export default function ProjectsApp() {
   const { t } = useLang();
+  const stackRef = useRef(null);
   const [front, setFront] = useState(0);
   const active = PROJECTS[front];
   const copy = t.projects[active.id];
@@ -14,7 +15,7 @@ export default function ProjectsApp() {
   return (
     <div className="projects">
       <div className="projects-stack">
-        <CardSwap width={440} height={320} theme="light" delay={5000} onChange={setFront}>
+        <CardSwap ref={stackRef} width={440} height={320} theme="light" autoplay={false} onChange={setFront}>
           {PROJECTS.map(project => (
             <Card key={project.id}>
               <div className="project-card">
@@ -28,14 +29,24 @@ export default function ProjectsApp() {
           ))}
         </CardSwap>
       </div>
-      <article className="projects-info" key={active.id}>
-        <p className="eyebrow">{copy.role}</p>
-        <h3>{active.name}</h3>
-        <p>{copy.body}</p>
-        <a className="pill-link" href={active.url} target="_blank" rel="noreferrer">
-          {t.projects.visit}
-          <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={2} />
-        </a>
+      <article className="projects-info">
+        <div className="projects-copy" key={active.id}>
+          <p className="eyebrow">{copy.role}</p>
+          <h3>{active.name}</h3>
+          <p>{copy.body}</p>
+        </div>
+        <div className="projects-actions">
+          <a className="pill-link" href={active.url} target="_blank" rel="noreferrer">
+            {t.projects.visit}
+            <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={2} />
+          </a>
+          {PROJECTS.length > 1 && (
+            <button type="button" className="pill-link ghost" onClick={() => stackRef.current?.next()}>
+              {t.projects.next}
+              <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={2} />
+            </button>
+          )}
+        </div>
         <p className="muted small">{t.projects.hint}</p>
       </article>
     </div>
